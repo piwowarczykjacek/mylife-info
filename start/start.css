@@ -1,8 +1,8 @@
 /* 🌐 My Life start page — Metro, dark (like Jaca Start). */
 :root {
-  --bg: #13161c;
-  --fg: #fff;
-  --muted: #b9c0cc;
+  --bg: #ffffff;
+  --fg: #1b1b1b;
+  --muted: #5f6672;
   --gap: 8px;
   --u: clamp(64px, calc((100vw - 64px - 2 * 32px - 9 * var(--gap)) / 12), 116px);
   --r: 10px;
@@ -229,3 +229,23 @@ dialog label { display: block; font-size: 12px; color: var(--muted); margin: 10p
   .col, .grid { width: 100%; }
   .big { font-size: 30px; }
 }
+
+/* ☀️ White background (Jacek 2026-12-09: „proszę o białe tło”) — page parts
+   on the background get dark ink; the coloured tiles keep white text. */
+.tile, .tile a, .gt span { color: #fff; }
+.wx svg, .kala svg { stroke: #1b1b1b; }
+.search { background: #f0f1f3; }
+.search:focus-within { box-shadow: inset 0 0 0 2px #f2711c; }
+.search > svg { stroke: #1b1b1b; }
+.search input { color: #1b1b1b; }
+.search input::placeholder { color: #8a909a; }
+.results { background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 0 0 1px #e1e0df; }
+.results li a { color: #1b1b1b; }
+.results li.sel a, .results li a:hover { background: #f0f1f3; }
+.foot-msg, .foot-msg a { color: #8a909a; }
+.login { background: #f7f7f6; box-shadow: inset 0 0 0 1px #e1e0df; }
+.login input, .field { background: #fff; color: #1b1b1b; border-color: #d5d7db; }
+.login .err { color: #e51400; }
+.btn.edit { background: #f0f1f3; color: #1b1b1b; }
+.btn.edit:hover { background: #e1e3e7; }
+.tile .muted, .tile .ag, .tile .more { color: rgba(255,255,255,.78); }
