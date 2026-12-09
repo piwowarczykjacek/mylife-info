@@ -4,7 +4,7 @@
 // (links, groups, hidden tiles) lives in user_settings.start_page and is
 // edited in the My Life app (⚙️ → „Strona startowa…”, mylife://quick/start).
 // The edit code below stays dormant (editing is always false).
-import { SUPABASE_KEY, SUPABASE_URL } from "./config.js?v=1796806737";
+import { SUPABASE_KEY, SUPABASE_URL } from "./config.js?v=1796809071";
 
 const FN = `${SUPABASE_URL}/functions/v1/google-drive`;
 const $ = (id) => document.getElementById(id);
@@ -447,7 +447,16 @@ function renderPlan(plan) {
       : el("span", { class: "t", text: i.title }));
     list.append(li);
   }
-  if (items.length > most) list.append(el("li", { class: "more", text: `+${items.length - most} więcej` }));
+  // only whole lines: what does not fit goes into „+n więcej”
+  let hidden = items.length - Math.min(items.length, most);
+  const more = el("li", { class: "more" });
+  if (hidden) { more.textContent = `+${hidden} więcej`; list.append(more); }
+  while (list.children.length > 1 && list.scrollHeight > list.clientHeight + 1) {
+    if (!more.isConnected) list.append(more);
+    more.previousElementSibling?.remove();
+    hidden++;
+    more.textContent = `+${hidden} więcej`;
+  }
 }
 
 function renderInbox(inbox) {
@@ -606,7 +615,14 @@ function start() {
 if (session) start(); else showLogin();
 
 // 📱 shorter hint on a phone (no keyboard shortcuts there)
-if (matchMedia("(max-width: 700px)").matches) {
-  $("q").placeholder = "Szukaj w Google i My Life…";
+if (matchMedia("(max-width: 700px), (pointer: coarse)").matches) {
+  if (matchMedia("(max-width: 700px)").matches) $("q").placeholder = "Szukaj w Google i My Life…";
   $("noteBody").placeholder = "Treść (opcjonalnie)";
 }
+
+// turning the tablet: fit the plan again
+let resizeTimer = null;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (data) renderPlan(data.plan); }, 200);
+});

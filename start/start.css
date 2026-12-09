@@ -272,3 +272,29 @@ dialog label { display: block; font-size: 12px; color: var(--muted); margin: 10p
   .big { font-size: 28px; margin-top: 2px; }
   .gt span { left: 7px; bottom: 6px; font-size: 12px; }
 }
+
+/* 📲 Tablet (Jacek 2026-12-09: Galaxy Tab S7 12,4" — ~1280×800 / 800×1280):
+   touch screens wider than a phone. Bigger tiles: landscape — three sections
+   in a row (12 columns), portrait — two (8 columns); the Plan dnia across
+   the whole „Dziś” so the titles fit. A wide Mac window stays as it was. */
+.big { font-size: clamp(22px, calc(var(--u) * .36), 42px); }
+@media (min-width: 701px) and (max-width: 1439px) {
+  body { padding: 18px 20px 30px; }
+  .cols { gap: 22px 20px; }
+  :root { --u: calc((100vw - 40px - 2 * 20px - 9 * var(--gap)) / 12); }
+  .today .plan { grid-column: span 4; }
+  .today .inboxList { grid-column: span 2; }
+  .search { max-width: none; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
+  :root { --u: calc((100vw - 40px - 20px - 6 * var(--gap)) / 8); }
+  .top { gap: 24px; }
+}
+.plan .list { flex: 1; min-height: 0; align-content: start; }
+.tile .head { white-space: nowrap; overflow: hidden; }
+.tile .head > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.note textarea { overflow: hidden; }
+@media (min-width: 701px) and (max-width: 1439px) {
+  .inbox .big, .pomo .big { margin-top: 4px; }
+  .pomo .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
