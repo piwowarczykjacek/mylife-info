@@ -249,3 +249,26 @@ dialog label { display: block; font-size: 12px; color: var(--muted); margin: 10p
 .btn.edit { background: #f0f1f3; color: #1b1b1b; }
 .btn.edit:hover { background: #e1e3e7; }
 .tile .muted, .tile .ag, .tile .more { color: rgba(255,255,255,.78); }
+
+/* 📱 Phone (Jacek 2026-12-09: „na telefonie bez nagłówka, mało czytelne na
+   złożonym”): no header — straight to search and tiles; the My Life tiles
+   take the full width, so lists stay readable on a folded Fold (~344 pt). */
+@media (max-width: 700px) {
+  .top { display: none; }
+  body { padding: 10px 10px 24px; }
+  :root { --gap: 6px; --u: calc((100vw - 20px - 3 * var(--gap)) / 4); }
+  .search { height: 44px; margin-bottom: 14px; padding: 0 5px 0 14px; }
+  .search button { width: 34px; height: 34px; }
+  #goMl { display: none; }
+  .cols { gap: 16px; }
+  h2 { font-size: 17px; margin-bottom: 6px; }
+  .today .grid { grid-auto-rows: auto; }
+  .today .plan { grid-column: span 4; min-height: 0; }
+  .today .inbox, .today .pomo { grid-column: span 2; height: 74px; }
+  .today .inboxList, .today .note, .today .copy { grid-column: span 4; }
+  .today .note { min-height: 96px; }
+  .today .copy { grid-template-rows: none; grid-auto-rows: 38px; }
+  .list li { font-size: 14px; }
+  .big { font-size: 28px; margin-top: 2px; }
+  .gt span { left: 7px; bottom: 6px; font-size: 12px; }
+}

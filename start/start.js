@@ -4,7 +4,7 @@
 // (links, groups, hidden tiles) lives in user_settings.start_page and is
 // edited in the My Life app (⚙️ → „Strona startowa…”, mylife://quick/start).
 // The edit code below stays dormant (editing is always false).
-import { SUPABASE_KEY, SUPABASE_URL } from "./config.js?v=1796806364";
+import { SUPABASE_KEY, SUPABASE_URL } from "./config.js?v=1796806737";
 
 const FN = `${SUPABASE_URL}/functions/v1/google-drive`;
 const $ = (id) => document.getElementById(id);
@@ -604,3 +604,9 @@ function start() {
   if (matchMedia("(min-width: 701px)").matches) q.focus();
 }
 if (session) start(); else showLogin();
+
+// 📱 shorter hint on a phone (no keyboard shortcuts there)
+if (matchMedia("(max-width: 700px)").matches) {
+  $("q").placeholder = "Szukaj w Google i My Life…";
+  $("noteBody").placeholder = "Treść (opcjonalnie)";
+}
