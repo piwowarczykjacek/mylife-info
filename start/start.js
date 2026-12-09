@@ -4,7 +4,7 @@
 // (links, groups, hidden tiles) lives in user_settings.start_page and is
 // edited in the My Life app (⚙️ → „Strona startowa…”, mylife://quick/start).
 // The edit code below stays dormant (editing is always false).
-import { SUPABASE_KEY, SUPABASE_URL } from "./config.js";
+import { SUPABASE_KEY, SUPABASE_URL } from "./config.js?v=1796806364";
 
 const FN = `${SUPABASE_URL}/functions/v1/google-drive`;
 const $ = (id) => document.getElementById(id);
