@@ -2,7 +2,8 @@
 // Chrome new tab on the Mac (the clipper sends there) and as the 🏠 home page
 // on the phone. Signed in with the My Life account (Supabase); the layout
 // (links, groups, hidden tiles) lives in user_settings.start_page and is
-// edited here (✎ Edytuj).
+// edited in the My Life app (⚙️ → „Strona startowa…”, mylife://quick/start).
+// The edit code below stays dormant (editing is always false).
 import { SUPABASE_KEY, SUPABASE_URL } from "./config.js";
 
 const FN = `${SUPABASE_URL}/functions/v1/google-drive`;
@@ -502,42 +503,6 @@ async function load() {
     if (!lastOk) $("planList").innerHTML = '<li class="muted">Brak połączenia z My Life</li>';
   }
 }
-
-// ── edit mode ──────────────────────────────────────────────────────────────
-function setEditing(on) {
-  editing = on;
-  document.body.classList.toggle("editing", on);
-  $("editTools").hidden = !on;
-  $("edit").hidden = on;
-  renderGroups();
-  renderCopy();
-}
-$("edit").addEventListener("click", () => {
-  draft = structuredClone(layout);
-  draft.copy ??= [];
-  draft.hidden ??= [];
-  setEditing(true);
-});
-$("cancelEdit").addEventListener("click", () => setEditing(false));
-$("addGroup").addEventListener("click", () => {
-  draft.groups.push({ id: uid(), title: "Nowa grupa", links: [] });
-  renderGroups();
-  const inputs = document.querySelectorAll(".gh input");
-  inputs[inputs.length - 1]?.select();
-});
-$("doneEdit").addEventListener("click", async () => {
-  $("doneEdit").textContent = "Zapisuję…";
-  try {
-    await call("start-save", { layout: draft });
-    layout = draft;
-    localStorage.setItem("ml-start-layout", JSON.stringify(layout));
-    setEditing(false);
-  } catch (e) {
-    alert(`Nie zapisano: ${e.message}`);
-  } finally {
-    $("doneEdit").textContent = "Gotowe";
-  }
-});
 
 // ── search ─────────────────────────────────────────────────────────────────
 const q = $("q");
