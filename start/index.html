@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Start · My Life</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="start.css" />
+  </head>
+  <body>
+    <form class="login" id="login" hidden autocomplete="on">
+      <h1><img src="icon.png" alt="" />My Life · Start</h1>
+      <p>Zaloguj się tym samym kontem co w apce My Life. Na tym urządzeniu wystarczy raz.</p>
+      <input id="email" type="email" autocomplete="username" placeholder="E-mail" required />
+      <input id="password" type="password" autocomplete="current-password" placeholder="Hasło" required />
+      <button class="btn primary" type="submit">Zaloguj</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+
+    <div id="app" hidden>
+      <header class="top">
+        <div class="clock">
+          <div class="time" id="time">--:--</div>
+          <div class="date" id="date"></div>
+        </div>
+        <a class="wx" id="wx" href="homeassistant://" hidden></a>
+        <div class="kala" id="kala" hidden></div>
+        <div class="tools" style="margin-left: auto">
+          <span id="editTools" hidden>
+            <button class="btn" type="button" id="addGroup">＋ Nowa grupa</button>
+            <button class="btn" type="button" id="cancelEdit">Anuluj</button>
+            <button class="btn primary" type="button" id="doneEdit">Gotowe</button>
+          </span>
+          <button class="btn edit" type="button" id="edit" title="Zmień kafelki i linki">✎ Edytuj</button>
+          <a class="brand" href="mylife://quick/open" title="Otwórz My Life">
+            <img src="icon.png" alt="" />
+            <span>My Life</span>
+          </a>
+        </div>
+      </header>
+
+      <form class="search" id="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
+        <input id="q" type="search" enterkeyhint="search" placeholder="Szukaj…  Enter: Google · pod spodem My Life · ⌥Enter: Claude" />
+        <button type="button" id="goMl" title="My Life (↓ wybierz wynik)">ML</button>
+        <button type="submit" id="goG" title="Google (Enter)">G</button>
+        <button type="button" id="goC" title="Zapytaj Claude (⌥Enter)">✦</button>
+        <ul class="results" id="results" hidden></ul>
+      </form>
+
+      <main class="cols">
+        <section class="col today">
+          <h2>Dziś</h2>
+          <div class="grid">
+            <div class="tile t-m plan" data-k="plan">
+              <div class="head"><span>📋 Plan dnia</span><span class="sub" id="planSub"></span></div>
+              <ul class="list" id="planList"><li class="muted">Wczytuję…</li></ul>
+            </div>
+            <a class="tile t-s inbox" data-k="inbox" href="mylife://quick/inbox" title="Inbox w My Life">
+              <div class="head">📥 Inbox</div>
+              <div class="big" id="inboxCount">–</div>
+            </a>
+            <div class="tile t-s pomo" data-k="pomo" id="pomo" title="Pomodoro z My Life (sterowanie w apce)">
+              <div class="head">🍅 Pomodoro</div>
+              <div class="big" id="pomoTime">–</div>
+              <div class="sub" id="pomoMode"></div>
+            </div>
+            <ul class="tile t-w inboxList" data-k="inboxList" id="inboxList"></ul>
+            <form class="tile t-w note" data-k="note" id="note" autocomplete="off">
+              <input id="noteTitle" maxlength="255" placeholder="Nowa notatka → Inbox My Life" />
+              <textarea id="noteBody" placeholder="Treść (opcjonalnie) · ⌘Enter zapisuje"></textarea>
+              <div class="foot"><span id="noteMsg"></span><button type="submit" title="Dodaj do Inboxu">＋</button></div>
+            </form>
+            <div class="tile t-w copy" data-k="copy" id="copy"></div>
+          </div>
+        </section>
+        <div id="groups" class="groups"></div>
+      </main>
+      <footer class="foot-msg"><span id="status"></span> · <a href="#" id="logout">Wyloguj</a></footer>
+    </div>
+
+    <dialog id="dlg"></dialog>
+    <script type="module" src="start.js"></script>
+  </body>
+</html>
